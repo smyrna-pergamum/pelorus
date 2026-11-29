@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # PELORUS web application — static build served by unprivileged nginx,
 # which also reverse-proxies /api to the API (same origin, no CORS).
-FROM node:24-bookworm-slim AS builder
+FROM node:26-bookworm-slim AS builder
 WORKDIR /web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
