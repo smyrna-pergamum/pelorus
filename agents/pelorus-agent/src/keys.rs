@@ -30,7 +30,7 @@ pub fn public_path(key: &Path) -> PathBuf {
 
 pub fn generate(path: &Path) -> Result<SigningKey, String> {
     let mut seed = [0u8; 32];
-    getrandom::getrandom(&mut seed).map_err(|e| format!("os rng: {e}"))?;
+    getrandom::fill(&mut seed).map_err(|e| format!("os rng: {e}"))?;
     let mut f = create_private(path).map_err(|e| match e.kind() {
         std::io::ErrorKind::AlreadyExists => format!("{} already exists; refusing to overwrite a key", path.display()),
         _ => format!("{}: {e}", path.display()),
