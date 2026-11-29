@@ -1,13 +1,18 @@
-PELORUS — Proprietary Software Licence (placeholder)
+PELORUS — Proprietary, Source-Available Licence (placeholder)
 
 Copyright (c) 2026 smyrna-pergamum. All rights reserved.
 
-This repository and all source code, documentation and other material in it are
-confidential and proprietary. No licence is granted to use, copy, modify, merge,
-publish, distribute, sublicense or sell any part of it without prior written
-permission of the copyright holder.
+The source code in this repository is published for transparency and
+evaluation. Publication does not grant a licence. Without prior written
+permission of the copyright holder you may NOT use in production, copy,
+modify, merge, distribute, sublicense or sell any part of it, or offer it
+as a hosted service.
 
-Third-party components remain under their own licences; see THIRD-PARTY-NOTICES.md.
+You MAY view the code and use the public demo ("Try it online"), which runs
+entirely in your browser on synthetic data.
 
-NOTE: This is a placeholder pending legal review of the commercial licensing model
-(EULA / subscription terms). Do not treat it as final terms.
+Third-party components remain under their own licences; see
+THIRD-PARTY-NOTICES.md.
+
+NOTE: Placeholder pending legal review of the commercial licensing model
+(EULA / subscription terms). Not final terms.

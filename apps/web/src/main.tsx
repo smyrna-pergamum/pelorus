@@ -3,7 +3,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { I18nProvider } from './i18n'
-import './styles.css'
+import './styles/modes.css'
+import './styles/base.css'
+import './styles/workspaces.css'
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 15_000, refetchOnWindowFocus: false } },

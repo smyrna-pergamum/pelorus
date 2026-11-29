@@ -7,3 +7,4 @@ dist/
 infrastructure/docker/velociraptor/
 coverage/
 .DS_Store
+dist-demo/

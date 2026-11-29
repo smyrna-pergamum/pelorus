@@ -1,0 +1,221 @@
+/*
+ * PELORUS interface styles — one token set per mode, selected by
+ * <html data-style="…">. Components only ever read these tokens.
+ * Brand constants (emblem): navy #0a1426 / #16305a, brass #f6cf7a → #b9822b.
+ */
+
+:root,
+[data-style='soc'] {
+  /* 1 · SOC Command Center — dark navy / anthracite, brass alerts */
+  --bg: #0a1220;
+  --surface: #111b2d;
+  --panel: #16233a;
+  --panel-2: #1c2b46;
+  --border: #24375a;
+  --text: #e8eef8;
+  --muted: #8ea2c0;
+  --accent: #f0a53a;
+  --accent-2: #4c9aff;
+  --accent-text: #1a1206;
+  --critical: #ff5d5d;
+  --high: #ffa53a;
+  --medium: #f5d04a;
+  --info: #4c9aff;
+  --ok: #34d399;
+  --font: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-head: var(--font);
+  --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'SFMono-Regular', monospace;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --gap: 18px;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  --nav-bg: #0c1526;
+  color-scheme: dark;
+}
+
+[data-style='forensics'] {
+  /* 2 · Digital Forensics Workstation — graphite, dense, amber + blue */
+  --bg: #0f1114;
+  --surface: #16191d;
+  --panel: #1b1f24;
+  --panel-2: #22272e;
+  --border: #2c333c;
+  --text: #e4e7eb;
+  --muted: #8b95a3;
+  --accent: #e8a33c;
+  --accent-2: #5aa7ff;
+  --accent-text: #191104;
+  --critical: #ff6b6b;
+  --high: #f0a04b;
+  --medium: #e8cf5a;
+  --info: #5aa7ff;
+  --ok: #57d38c;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --gap: 12px;
+  --shadow: none;
+  --nav-bg: #121417;
+  color-scheme: dark;
+}
+
+[data-style='graph'] {
+  /* 3 · Investigation Graph — deep midnight, cyan / violet */
+  --bg: #060a17;
+  --surface: #0c1324;
+  --panel: #111a31;
+  --panel-2: #17223d;
+  --border: #22304f;
+  --text: #e6ecfb;
+  --muted: #8796b8;
+  --accent: #38bdf8;
+  --accent-2: #a78bfa;
+  --accent-text: #04121c;
+  --critical: #fb7185;
+  --high: #fb923c;
+  --medium: #facc15;
+  --info: #38bdf8;
+  --ok: #34d399;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  --nav-bg: #080e1d;
+  color-scheme: dark;
+}
+
+[data-style='cases'] {
+  /* 4 · Enterprise Case Management — calm corporate light, navy accent */
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f4f6fa;
+  --border: #dde3ec;
+  --text: #15213a;
+  --muted: #5f6f88;
+  --accent: #1f4fbf;
+  --accent-2: #b9822b;
+  --accent-text: #ffffff;
+  --critical: #c8283c;
+  --high: #c76a12;
+  --medium: #a37d00;
+  --info: #1f6fd1;
+  --ok: #188a5c;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --gap: 18px;
+  --shadow: 0 6px 22px rgba(21, 33, 58, 0.07);
+  --nav-bg: #0f1d38;
+  color-scheme: light;
+}
+
+[data-style='terminal'] {
+  /* 5 · Technical Analyst / Terminal — phosphor on black, monospace everywhere */
+  --bg: #07090a;
+  --surface: #0c100e;
+  --panel: #101613;
+  --panel-2: #15201a;
+  --border: #1f3227;
+  --text: #c9e8d2;
+  --muted: #6f9a7c;
+  --accent: #3fdc7e;
+  --accent-2: #ffb454;
+  --accent-text: #04140a;
+  --critical: #ff6b6b;
+  --high: #ffb454;
+  --medium: #e6db74;
+  --info: #66d9ef;
+  --ok: #3fdc7e;
+  --font: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  --font-head: var(--font);
+  --radius: 3px;
+  --radius-sm: 2px;
+  --gap: 10px;
+  --shadow: none;
+  --nav-bg: #090c0b;
+  color-scheme: dark;
+}
+
+[data-style='light'] {
+  /* 6 · Clean Enterprise Light — white, hairlines, minimal density */
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f3f5f7;
+  --border: #e7e9ee;
+  --text: #1c2330;
+  --muted: #6a7384;
+  --accent: #0f8a6c;
+  --accent-2: #1f4fbf;
+  --accent-text: #ffffff;
+  --critical: #c8283c;
+  --high: #c76a12;
+  --medium: #9a7a00;
+  --info: #1f6fd1;
+  --ok: #0f8a6c;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --gap: 22px;
+  --shadow: 0 1px 2px rgba(28, 35, 48, 0.04);
+  --nav-bg: #ffffff;
+  color-scheme: light;
+}
+
+[data-style='timeline'] {
+  /* 7 · Timeline Investigation — near-black blue, luminous lanes */
+  --bg: #050a14;
+  --surface: #0a1121;
+  --panel: #0e172b;
+  --panel-2: #142039;
+  --border: #1d2b49;
+  --text: #e4ebfa;
+  --muted: #7f8fb2;
+  --accent: #3b82f6;
+  --accent-2: #22d3ee;
+  --accent-text: #ffffff;
+  --critical: #f43f5e;
+  --high: #f59e0b;
+  --medium: #eab308;
+  --info: #22d3ee;
+  --ok: #22c55e;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+  --nav-bg: #060c18;
+  color-scheme: dark;
+}
+
+[data-style='ai'] {
+  /* 8 · AI Investigation Workspace — indigo slate, violet + cyan */
+  --bg: #0d1020;
+  --surface: #141830;
+  --panel: #191e3a;
+  --panel-2: #20264a;
+  --border: #2b3260;
+  --text: #e9eafb;
+  --muted: #9097c4;
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+  --accent-text: #ffffff;
+  --critical: #fb7185;
+  --high: #fb923c;
+  --medium: #fde047;
+  --info: #67e8f9;
+  --ok: #4ade80;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --gap: 18px;
+  --shadow: 0 14px 40px rgba(5, 6, 20, 0.45);
+  --nav-bg: #0f1226;
+  color-scheme: dark;
+}
+
+/* Light sidebars need dark text; dark navy sidebar in "cases" keeps light text. */
+[data-style='light'] .sidebar {
+  --nav-text: var(--muted);
+  --nav-on: var(--accent);
+}
+[data-style='cases'] .sidebar {
+  --nav-text: #a9b6cf;
+  --nav-on: #ffffff;
+}

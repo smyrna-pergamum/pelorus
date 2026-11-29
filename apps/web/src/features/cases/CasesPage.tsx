@@ -1,78 +1,127 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import type { Client } from '../../api/client'
-import { NEXT_STATUS, type Case } from '../../api/types'
-import { useI18n } from '../../i18n'
+import { NEXT_STATUS, type Case, type CaseStatus } from '../../api/types'
 import { ErrorBanner } from '../../ErrorBanner'
+import { useI18n } from '../../i18n'
+import { Icon } from '../../ui/Icon'
+import { Card, Pill } from '../../ui/primitives'
+import { CaseDetail } from './CaseDetail'
 import { CreateCaseForm } from './CreateCaseForm'
+import { formatHours, sla } from './sla'
 
-export function CasesPage({ client, canCreate }: { readonly client: Client; readonly canCreate: boolean }) {
-  const { t, lang } = useI18n()
+interface Props {
+  readonly client: Client
+  readonly canCreate: boolean
+  readonly canClose: boolean
+  readonly demo: boolean
+}
+
+export function CasesPage({ client, canCreate, canClose, demo }: Props) {
+  const { l, lang } = useI18n()
   const qc = useQueryClient()
-  const cases = useQuery({ queryKey: ['cases'], queryFn: () => client.listCases() })
+  const [selected, setSelected] = useState<string | null>(null)
+  const [showForm, setShowForm] = useState(false)
+  const [filter, setFilter] = useState<'all' | 'active' | 'closed'>('active')
+  const cases = useQuery({ queryKey: ['cases'], queryFn: () => client.listCases(200) })
+  const refresh = () => qc.invalidateQueries({ queryKey: ['cases'] })
   const create = useMutation({
     mutationFn: client.createCase,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['cases'] }),
-  })
-  const advance = useMutation({
-    mutationFn: (c: Case) => {
-      const next = NEXT_STATUS[c.status]
-      if (!next) return Promise.reject(new Error('closed'))
-      return client.transitionCase(c.id, next)
+    onSuccess: (c) => {
+      setSelected(c.id)
+      setShowForm(false)
+      return refresh()
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['cases'] }),
   })
+  const move = useMutation({
+    mutationFn: ({ c, to }: { c: Case; to: CaseStatus }) => client.transitionCase(c.id, to),
+    onSuccess: refresh,
+  })
+
+  const now = Date.now()
+  const all = cases.data?.data ?? []
+  const rows = all.filter((c) => (filter === 'all' ? true : filter === 'closed' ? c.status === 'closed' : c.status !== 'closed'))
+  const current = all.find((c) => c.id === selected) ?? rows[0] ?? null
   const fmt = new Intl.DateTimeFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })
+  const breached = all.filter((c) => sla(c, now)?.breached).length
 
   return (
-    <section className="cases">
-      {canCreate && <CreateCaseForm busy={create.isPending} onCreate={(i) => create.mutate(i)} />}
-      <div className="card">
-        <header className="row">
-          <h2>{t('cases')}</h2>
-          {cases.data && (
-            <span className="muted">
-              {cases.data.meta.total} {t('total')}
-            </span>
-          )}
-        </header>
-        <ErrorBanner error={cases.error ?? create.error ?? advance.error} />
-        {cases.isPending && <p className="muted">{t('loading')}</p>}
-        {cases.data && cases.data.data.length === 0 && <p className="muted">{t('noCases')}</p>}
-        {cases.data && cases.data.data.length > 0 && (
+    <div className="cases-layout">
+      <div className="kpi-strip">
+        <div>
+          <span className="muted">{l('Active', 'Aktif')}</span>
+          <b>{all.filter((c) => c.status !== 'closed').length}</b>
+        </div>
+        <div>
+          <span className="muted">{l('Critical', 'Kritik')}</span>
+          <b className="t-critical">{all.filter((c) => c.severity === 'critical' && c.status !== 'closed').length}</b>
+        </div>
+        <div>
+          <span className="muted">{l('SLA breached', 'SLA aşıldı')}</span>
+          <b className={breached ? 't-high' : ''}>{breached}</b>
+        </div>
+        <div>
+          <span className="muted">{l('Closed', 'Kapalı')}</span>
+          <b>{all.filter((c) => c.status === 'closed').length}</b>
+        </div>
+        <div className="spacer" />
+        {canCreate && (
+          <button onClick={() => setShowForm((v) => !v)}>
+            <Icon name="plus" size={16} /> {l('New case', 'Yeni vaka')}
+          </button>
+        )}
+      </div>
+
+      {showForm && canCreate && <CreateCaseForm busy={create.isPending} onCreate={(i) => create.mutate(i)} />}
+
+      <Card
+        className="case-register"
+        title={l('Case register', 'Vaka kaydı')}
+        meta={demo ? l('Demo data · resets on reload', 'Demo veri · yenilemede sıfırlanır') : l('Live from the API', 'API\'den canlı')}
+        actions={
+          <div className="seg">
+            {(['active', 'all', 'closed'] as const).map((f) => (
+              <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>
+                {f === 'active' ? l('Active', 'Aktif') : f === 'all' ? l('All', 'Tümü') : l('Closed', 'Kapalı')}
+              </button>
+            ))}
+          </div>
+        }
+      >
+        <ErrorBanner error={cases.error ?? create.error ?? move.error} />
+        {cases.isPending && <p className="muted">{l('Loading…', 'Yükleniyor…')}</p>}
+        {rows.length === 0 && !cases.isPending && <p className="muted">{l('No cases in this view.', 'Bu görünümde vaka yok.')}</p>}
+        {rows.length > 0 && (
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>{t('title')}</th>
-                  <th>{t('severity')}</th>
-                  <th>{t('status')}</th>
-                  <th>{t('created')}</th>
-                  <th />
+                  <th>{l('Case', 'Vaka')}</th>
+                  <th>{l('Severity', 'Önem')}</th>
+                  <th>{l('Phase', 'Aşama')}</th>
+                  <th>SLA</th>
+                  <th>{l('Opened', 'Açılış')}</th>
                 </tr>
               </thead>
               <tbody>
-                {cases.data.data.map((c) => {
-                  const next = NEXT_STATUS[c.status]
+                {rows.map((c) => {
+                  const s = sla(c, now)
                   return (
-                    <tr key={c.id}>
+                    <tr key={c.id} className={current?.id === c.id ? 'selected' : ''} onClick={() => setSelected(c.id)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && setSelected(c.id)}>
                       <td>
                         <strong>{c.title}</strong>
-                        {c.description && <div className="muted small">{c.description}</div>}
+                        <div className="mono muted small">{c.id.slice(-8)}</div>
                       </td>
                       <td>
-                        <span className={`badge sev-${c.severity}`}>{c.severity}</span>
+                        <Pill>{c.severity}</Pill>
                       </td>
                       <td>
-                        <span className="badge">{c.status}</span>
+                        <Pill tone="neutral">{c.status}</Pill>
                       </td>
-                      <td className="nowrap">{fmt.format(new Date(c.created_at))}</td>
-                      <td>
-                        {canCreate && next && next !== 'closed' && (
-                          <button className="ghost" disabled={advance.isPending} onClick={() => advance.mutate(c)}>
-                            {t('advance')} {next}
-                          </button>
-                        )}
+                      <td className={s?.breached ? 't-critical nowrap' : 'nowrap'}>
+                        {s ? (s.breached ? `${l('over', 'aşıldı')} ${formatHours(s.remainingHours)}` : formatHours(s.remainingHours)) : '—'}
                       </td>
+                      <td className="nowrap muted">{fmt.format(new Date(c.created_at))}</td>
                     </tr>
                   )
                 })}
@@ -80,7 +129,18 @@ export function CasesPage({ client, canCreate }: { readonly client: Client; read
             </table>
           </div>
         )}
-      </div>
-    </section>
+      </Card>
+
+      {current && (
+        <CaseDetail
+          c={current}
+          demo={demo}
+          busy={move.isPending}
+          canAdvance={canCreate && NEXT_STATUS[current.status] !== null && NEXT_STATUS[current.status] !== 'closed'}
+          canClose={canClose}
+          onMove={(to) => move.mutate({ c: current, to })}
+        />
+      )}
+    </div>
   )
 }

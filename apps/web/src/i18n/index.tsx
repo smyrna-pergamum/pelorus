@@ -61,6 +61,8 @@ interface I18n {
   readonly lang: Lang
   readonly setLang: (l: Lang) => void
   readonly t: (k: MessageKey) => string
+  /** Inline bilingual text for workspace content: l('English', 'Türkçe'). */
+  readonly l: (en: string, tr: string) => string
 }
 
 const Ctx = createContext<I18n | null>(null)
@@ -89,6 +91,7 @@ export function I18nProvider({ children }: { readonly children: ReactNode }) {
         }
       },
       t: (k) => dict[lang][k],
+      l: (en, tr) => (lang === 'tr' ? tr : en),
     }),
     [lang],
   )

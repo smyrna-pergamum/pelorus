@@ -113,7 +113,7 @@ Açıklama: ✅ tamamlandı · 🟡 devam ediyor / kısmi · ⬜ planlandı
 | ID | Öğe | Öncelik | Durum |
 |---|---|---|---|
 | CT-049 | Pano + tasarım sistemi kararı | P1 | ⬜ |
-| CT-050 | Vaka yönetimi arayüzü | P0 | 🟡 listeleme/oluşturma/ilerletme hazır |
+| CT-050 | Vaka yönetimi arayüzü | P0 | 🟡 kayıt, SLA, yaşam döngüsü, kapatma/yeniden açma hazır |
 | CT-051 | Uç nokta envanteri arayüzü | P0 | ⬜ |
 | CT-052 | Canlı toplama durumu (SSE) | P1 | ⬜ |
 | CT-053 | Delil gezgini | P0 | ⬜ |
@@ -121,6 +121,9 @@ Açıklama: ✅ tamamlandı · 🟡 devam ediyor / kısmi · ⬜ planlandı
 | CT-055 | Zaman çizelgesi görünümü | P0 | ⬜ |
 | CT-056 | Denetim arayüzü | P1 | ⬜ |
 | CT-070 | Modül / lisans görünümü | P1 | ✅ |
+| CT-072 | Sekiz arayüz modu, marka amblemi ve ikon seti, TR/EN | P1 | ✅ |
+| CT-073 | Ayarlar menüsü (stil, yoğunluk, dil, hesap, hakkında) | P1 | ✅ |
+| CT-074 | GitHub Pages üzerinde herkese açık tarayıcı içi demo ("Çevrim içi deneyin") | P1 | ✅ |
 
 ### EPIC-08 Test ve sürüm
 | ID | Öğe | Öncelik | Durum |

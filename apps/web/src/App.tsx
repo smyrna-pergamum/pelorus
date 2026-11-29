@@ -1,12 +1,19 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
-import { ApiError, createClient } from './api/client'
-import { CasesPage } from './features/cases/CasesPage'
+import { useEffect, useMemo, useState } from 'react'
+import { ApiError, createClient, type Client } from './api/client'
+import { createDemoClient } from './api/demo'
+import { modeById } from './app/modes'
+import { useRoute } from './app/router'
+import { Shell } from './app/Shell'
+import { useDensity } from './app/density'
+import { effectiveStyle, useStylePref } from './app/stylePref'
+import { Workspace } from './app/Workspace'
 import { Login } from './features/auth/Login'
 import { ModulesPage } from './features/modules/ModulesPage'
 import { useI18n } from './i18n'
 
-type View = 'cases' | 'modules'
+/** Built with `vite build --mode demo` for the public "Try it online" site. */
+export const DEMO = import.meta.env.VITE_PELORUS_DEMO === '1'
 const TOKEN_KEY = 'pelorus.devToken'
 
 function readToken(): string | null {
@@ -18,12 +25,24 @@ function readToken(): string | null {
 }
 
 export function App() {
-  const { t, lang, setLang } = useI18n()
   const qc = useQueryClient()
+  const { lang } = useI18n()
+  const route = useRoute()
+  const [stylePref, setStylePref] = useStylePref()
+  const [density, setDensity] = useDensity()
   const [token, setToken] = useState<string | null>(readToken)
-  const [view, setView] = useState<View>('cases')
-  const client = useMemo(() => createClient(() => token), [token])
-  const me = useQuery({ queryKey: ['me', token], queryFn: client.me, enabled: token !== null, retry: false })
+  const client: Client = useMemo(() => (DEMO ? createDemoClient() : createClient(() => token)), [token])
+  const signedIn = DEMO || token !== null
+  const me = useQuery({ queryKey: ['me', token], queryFn: client.me, enabled: signedIn, retry: false })
+
+  const workspace = route.kind === 'workspace' ? route.id : null
+  const style = effectiveStyle(stylePref, workspace)
+
+  useEffect(() => {
+    document.documentElement.dataset.style = style
+    document.documentElement.lang = lang
+    document.title = workspace ? `${modeById(workspace).name[lang]} · PELORUS` : 'PELORUS'
+  }, [style, lang, workspace])
 
   function signIn(tok: string) {
     try {
@@ -45,38 +64,27 @@ export function App() {
   }
 
   const unauthorized = me.error instanceof ApiError && me.error.status === 401
-  if (token === null || unauthorized) return <Login onSubmit={signIn} />
+  if (!signedIn || unauthorized) return <Login onSubmit={signIn} />
 
-  const canCreate = me.data?.permissions.includes('case.create') ?? false
+  const canWrite = me.data?.permissions.includes('case.create') ?? false
+  const canClose = me.data?.permissions.includes('case.close') ?? false
 
   return (
-    <div className="shell">
-      <header className="topbar">
-        <div className="brand">
-          <img src="/pelorus.svg" alt="" width={28} height={28} />
-          <strong>PELORUS</strong>
-        </div>
-        <nav>
-          <button className={view === 'cases' ? 'tab on' : 'tab'} onClick={() => setView('cases')}>
-            {t('cases')}
-          </button>
-          <button className={view === 'modules' ? 'tab on' : 'tab'} onClick={() => setView('modules')}>
-            {t('modules')}
-          </button>
-        </nav>
-        <div className="user">
-          <button className="ghost" onClick={() => setLang(lang === 'en' ? 'tr' : 'en')} aria-label="Language">
-            {lang === 'en' ? 'TR' : 'EN'}
-          </button>
-          {me.data && <span className="muted">{me.data.display_name}</span>}
-          <button className="ghost" onClick={signOut}>
-            {t('signOut')}
-          </button>
-        </div>
-      </header>
-      <main className="content">
-        {view === 'cases' ? <CasesPage client={client} canCreate={canCreate} /> : <ModulesPage client={client} />}
-      </main>
-    </div>
+    <Shell
+      route={route}
+      me={me.data}
+      demo={DEMO}
+      stylePref={stylePref}
+      onStylePref={setStylePref}
+      density={density}
+      onDensity={setDensity}
+      onSignOut={DEMO ? null : signOut}
+    >
+      {route.kind === 'modules' ? (
+        <ModulesPage client={client} />
+      ) : (
+        <Workspace id={route.id} client={client} canWrite={canWrite} canClose={canClose} demo={DEMO} />
+      )}
+    </Shell>
   )
 }

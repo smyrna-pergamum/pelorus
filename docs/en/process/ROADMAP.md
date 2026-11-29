@@ -113,7 +113,7 @@ Legend: ✅ done · 🟡 in progress / partial · ⬜ planned
 | ID | Item | Prio | Status |
 |---|---|---|---|
 | CT-049 | Dashboard + design system decision | P1 | ⬜ |
-| CT-050 | Case management UI | P0 | 🟡 list/create/advance done |
+| CT-050 | Case management UI | P0 | 🟡 register, SLA, lifecycle, close/re-open done |
 | CT-051 | Endpoint inventory UI | P0 | ⬜ |
 | CT-052 | Live collection status (SSE) | P1 | ⬜ |
 | CT-053 | Evidence explorer | P0 | ⬜ |
@@ -121,6 +121,9 @@ Legend: ✅ done · 🟡 in progress / partial · ⬜ planned
 | CT-055 | Timeline view | P0 | ⬜ |
 | CT-056 | Audit UI | P1 | ⬜ |
 | CT-070 | Module / license view | P1 | ✅ |
+| CT-072 | Eight interface modes, brand emblem & icon set, EN/TR | P1 | ✅ |
+| CT-073 | Settings menu (style, density, language, account, about) | P1 | ✅ |
+| CT-074 | Public in-browser demo on GitHub Pages ("Try it online") | P1 | ✅ |
 
 ### EPIC-08 Testing & release
 | ID | Item | Prio | Status |
