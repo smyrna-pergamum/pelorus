@@ -45,6 +45,7 @@ Legend: ✅ done · 🟡 in progress / partial · ⬜ planned
 | CT-007 | OpenTelemetry tracing + metrics, correlation id propagation | P1 | 🟡 request id done |
 | CT-008 | Dev/prod configuration split (env-only, prod guards) | P0 | ✅ |
 | CT-009 | Container image signing + SBOM (cosign, syft) | P1 | ⬜ |
+| CT-071 | Replace `chrono` (unmaintained, RUSTSEC-2026-0543) with `jiff` or `time` | P1 | ⬜ |
 
 ### EPIC-02 Core backend
 | ID | Item | Prio | Status |

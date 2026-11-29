@@ -45,6 +45,7 @@ Açıklama: ✅ tamamlandı · 🟡 devam ediyor / kısmi · ⬜ planlandı
 | CT-007 | OpenTelemetry izleme + metrikler, korelasyon kimliği aktarımı | P1 | 🟡 istek kimliği hazır |
 | CT-008 | Geliştirme/üretim yapılandırma ayrımı (yalnızca ortam değişkeni, üretim korumaları) | P0 | ✅ |
 | CT-009 | Konteyner imajı imzalama + SBOM (cosign, syft) | P1 | ⬜ |
+| CT-071 | Bakımsız `chrono` yerine `jiff` veya `time` (RUSTSEC-2026-0543) | P1 | ⬜ |
 
 ### EPIC-02 Çekirdek arka uç
 | ID | Öğe | Öncelik | Durum |

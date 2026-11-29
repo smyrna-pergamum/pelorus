@@ -40,7 +40,7 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "serd
 sha2 = "0.10"
 hex = "0.4"
 base64 = "0.22"
-ed25519-dalek = { version = "2", features = ["std"] }
+ed25519-dalek = "3"
 getrandom = "0.2"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }

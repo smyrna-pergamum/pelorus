@@ -28,6 +28,12 @@ ignore = true
 [advisories]
 version = 2
 yanked = "deny"
+# Every ignore needs a reason and a tracking issue; vulnerabilities are never ignored.
+ignore = [
+  # chrono declared unmaintained (no vulnerability, no safe upgrade).
+  # Migration to `jiff` / `time` tracked as CT-071 (v0.1, Sprint 2).
+  { id = "RUSTSEC-2026-0543", reason = "unmaintained only; migration tracked in CT-071" },
+]
 
 [bans]
 multiple-versions = "allow"
