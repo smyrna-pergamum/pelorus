@@ -1,0 +1,8 @@
+# Security-critical paths require owner review.
+*                               @smyrna-pergamum
+/crates/evidence-core/          @smyrna-pergamum
+/crates/task-protocol/          @smyrna-pergamum
+/crates/licensing/              @smyrna-pergamum
+/migrations/                    @smyrna-pergamum
+/integrations/                  @smyrna-pergamum
+/deny.toml                      @smyrna-pergamum

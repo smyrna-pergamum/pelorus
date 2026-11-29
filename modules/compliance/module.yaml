@@ -1,0 +1,19 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: compliance
+name: Compliance & Governance
+version: 0.1.0
+group: enterprise
+dependencies:
+  required:
+    - audit
+    - reporting
+licensing:
+  entitlement: module.compliance
+  editions: [enterprise]
+resources:
+  worker_type: null
+  minimum_memory_gb: 0
+  gpu_required: false
+capabilities:
+  - compliance.report
+integrations: []

@@ -1,0 +1,21 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: memory_forensics
+name: Memory Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.memory_forensics
+  editions: [enterprise]
+resources:
+  worker_type: memory
+  minimum_memory_gb: 16
+  gpu_required: false
+capabilities:
+  - memory.acquire
+  - memory.analyze
+integrations:
+  - volatility3
+  - memprocfs

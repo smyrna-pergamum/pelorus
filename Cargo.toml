@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/module-runtime",
+    "crates/licensing",
+    "crates/evidence-core",
+    "crates/task-protocol",
+    "integrations/velociraptor",
+    "apps/api-server",
+    "agents/pelorus-agent",
+]
+
+[workspace.package]
+publish = false
+repository = "https://github.com/smyrna-pergamum/pelorus"
+rust-version = "1.88"
+edition = "2024"
+version = "0.1.0-dev"
+license = "LicenseRef-Pelorus-Proprietary"
+
+[workspace.dependencies]
+# internal
+pelorus-domain = { path = "crates/domain" }
+pelorus-module-runtime = { path = "crates/module-runtime" }
+pelorus-licensing = { path = "crates/licensing" }
+pelorus-evidence = { path = "crates/evidence-core" }
+
+# third party (all permissive: MIT / Apache-2.0 / BSD — enforced by deny.toml)
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "fs", "io-util", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "cors", "request-id", "limit", "timeout"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+ed25519-dalek = { version = "2", features = ["std"] }
+getrandom = "0.2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "uuid", "chrono", "migrate", "macros"] }
+sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"

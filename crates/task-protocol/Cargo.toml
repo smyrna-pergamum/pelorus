@@ -1,0 +1,23 @@
+[package]
+name = "pelorus-task-protocol"
+description = "PELORUS signed task envelopes: canonical encoding, Ed25519 signing, agent-side validation"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+ed25519-dalek.workspace = true
+uuid.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

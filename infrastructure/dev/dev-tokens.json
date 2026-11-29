@@ -1,0 +1,6 @@
+[
+  { "token_sha256": "3cc82f968c03fe01765ba2e96e4d172c0cc3905d31ea08fba70776ba77c64567", "user_id": "0190a000-0000-7000-8000-0000000000c1", "tenant_id": "0190a000-0000-7000-8000-00000000a001", "display_name": "Demo Incident Commander", "roles": ["incident_commander"] },
+  { "token_sha256": "7063e992f86fb2b57777e9f3ed06515a402956a7a95bb074f249e985d20abc5f",   "user_id": "0190a000-0000-7000-8000-0000000000c2", "tenant_id": "0190a000-0000-7000-8000-00000000a001", "display_name": "Demo DFIR Analyst", "roles": ["dfir_analyst"] },
+  { "token_sha256": "e3d7d3bbbe9b0c2659d290bb572d75538104ee267cd0747727a4725192d44ada",   "user_id": "0190a000-0000-7000-8000-0000000000c3", "tenant_id": "0190a000-0000-7000-8000-00000000a001", "display_name": "Demo Auditor", "roles": ["auditor"] },
+  { "token_sha256": "dff4008ed445df199b5be2134000989e3da316fd0bfacccdf27dea6c384513f5",  "user_id": "0190a000-0000-7000-8000-0000000000c4", "tenant_id": "0190a000-0000-7000-8000-00000000b001", "display_name": "Tenant B Analyst", "roles": ["dfir_analyst"] }
+]

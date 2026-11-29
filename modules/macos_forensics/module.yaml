@@ -1,0 +1,19 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: macos_forensics
+name: macOS Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.macos_forensics
+  editions: [enterprise]
+resources:
+  worker_type: parser
+  minimum_memory_gb: 2
+  gpu_required: false
+capabilities:
+  - macos.unifiedlog
+  - macos.fsevents
+integrations: []

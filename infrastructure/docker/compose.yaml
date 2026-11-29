@@ -1,0 +1,114 @@
+# PELORUS development / pilot stack. NOT a production configuration —
+# see docs/en/architecture/DESIGN.md §12 (deployment) for hardening.
+#
+#   cp infrastructure/docker/.env.example infrastructure/docker/.env   # edit values
+#   docker compose -f infrastructure/docker/compose.yaml -f infrastructure/docker/compose.dev.yaml up -d --build
+#   open http://localhost:8081   (dev token: dev-analyst)
+#
+# Optional profiles: --profile search (OpenSearch), --profile identity (Keycloak),
+#                    --profile velociraptor (external Velociraptor server, ADR-004)
+name: pelorus
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pelorus
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      PELORUS_APP_DB_PASSWORD: ${PELORUS_APP_DB_PASSWORD:?set in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d pelorus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nats:
+    image: nats:2.11-alpine
+    restart: unless-stopped
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    volumes: [nats_data:/data]
+    networks: [backend]
+
+  # S3-compatible evidence store (Apache-2.0). Any S3 endpoint works in production.
+  objectstore:
+    image: chrislusf/seaweedfs:3.97
+    restart: unless-stopped
+    command: ["server", "-s3", "-dir=/data", "-s3.port=8333"]
+    volumes: [objectstore_data:/data]
+    networks: [backend]
+
+  opensearch:
+    profiles: [search]
+    image: opensearchproject/opensearch:2.19.2
+    environment:
+      discovery.type: single-node
+      OPENSEARCH_INITIAL_ADMIN_PASSWORD: ${OPENSEARCH_ADMIN_PASSWORD:-}
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes: [opensearch_data:/usr/share/opensearch/data]
+    networks: [backend]
+
+  keycloak:
+    profiles: [identity]
+    image: quay.io/keycloak/keycloak:26.3
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-}
+    ports: ["127.0.0.1:8180:8080"]
+    networks: [backend]
+
+  # Upstream, unmodified Velociraptor server operated as a separate program
+  # (AGPL-3.0, ADR-004). Put the official binary + server.config.yaml into
+  # infrastructure/docker/velociraptor/ (git-ignored).
+  velociraptor:
+    profiles: [velociraptor]
+    image: debian:bookworm-slim
+    command: ["/velociraptor/velociraptor", "--config", "/velociraptor/server.config.yaml", "frontend", "-v"]
+    volumes: ["./velociraptor:/velociraptor"]
+    ports: ["127.0.0.1:8889:8889", "8000:8000"]
+    networks: [backend]
+
+  api:
+    build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      PELORUS_ENV: ${PELORUS_ENV:?set development or production in .env}
+      # Runtime: restricted role (RLS + append-only enforced by the database).
+      DATABASE_URL: postgres://pelorus_app:${PELORUS_APP_DB_PASSWORD}@postgres:5432/pelorus
+      # Migrations only: schema owner.
+      DATABASE_MIGRATION_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/pelorus
+      RUST_LOG: info
+    # No authentication provider is configured here (OIDC: CT-011), so every API
+    # call is rejected. For local development add compose.dev.yaml (dev tokens).
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [backend]
+
+  web:
+    build: { context: ../.., dockerfile: infrastructure/docker/web.Dockerfile }
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["127.0.0.1:8081:8081"]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    networks: [backend]
+
+networks:
+  backend: {}
+
+volumes:
+  postgres_data: {}
+  nats_data: {}
+  objectstore_data: {}
+  opensearch_data: {}

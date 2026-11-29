@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pelorus.local/schemas/events/envelope.v1.json",
+  "title": "PELORUS domain event envelope (v1)",
+  "description": "Every event on NATS JetStream uses this envelope. Published via the transactional outbox; consumers must be idempotent on event_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "event_type", "event_version", "tenant_id", "aggregate_id", "correlation_id", "occurred_at", "producer", "payload"],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$", "examples": ["case.created", "evidence.registered", "task.completed"] },
+    "event_version": { "type": "integer", "minimum": 1 },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "aggregate_id": { "type": "string" },
+    "correlation_id": { "type": "string" },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "producer": { "type": "string", "description": "Module id, e.g. evidence_management" },
+    "payload": { "type": "object" }
+  }
+}

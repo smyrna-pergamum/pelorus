@@ -1,0 +1,24 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: ai_investigation
+name: AI Investigation
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - timeline
+    - detection
+    - case_management
+licensing:
+  entitlement: module.ai_investigation
+  editions: [enterprise]
+resources:
+  worker_type: ai
+  minimum_memory_gb: 32
+  gpu_required: true
+capabilities:
+  - ai.summarize
+  - ai.explain
+  - ai.recommend
+integrations:
+  - vllm
+  - ollama

@@ -1,0 +1,21 @@
+[package]
+name = "pelorus-domain"
+description = "PELORUS shared domain primitives: identifiers, tenant context, case lifecycle"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

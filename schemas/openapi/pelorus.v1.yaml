@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: PELORUS API
+  version: 0.1.0
+  description: |
+    Control-plane REST API. Implemented endpoints are marked `x-status: implemented`;
+    the rest are the agreed contract for upcoming sprints (see ROADMAP).
+    Every error uses the standard envelope `ErrorResponse`. Every response carries `x-request-id`.
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, description: "OIDC access token (dev tokens in v0.1)" }
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, examples: [UNAUTHORIZED, FORBIDDEN, MODULE_NOT_LICENSED, NOT_FOUND, CONFLICT, VALIDATION_ERROR, DEPENDENCY_UNAVAILABLE, INTERNAL] }
+            message: { type: string }
+            details: { type: object }
+    Severity: { type: string, enum: [info, low, medium, high, critical] }
+    CaseStatus: { type: string, enum: [new, open, investigating, containment, eradication, recovery, closed] }
+    Case:
+      type: object
+      required: [id, tenant_id, title, severity, status, created_by, created_at, updated_at]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        title: { type: string, maxLength: 300 }
+        description: { type: [string, "null"], maxLength: 20000 }
+        severity: { $ref: "#/components/schemas/Severity" }
+        status: { $ref: "#/components/schemas/CaseStatus" }
+        created_by: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PageMeta:
+      type: object
+      properties: { total: { type: integer }, limit: { type: integer }, offset: { type: integer } }
+  parameters:
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+    Offset: { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+    CaseId: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } }
+paths:
+  /users/me:
+    get:
+      x-status: implemented
+      summary: Current principal, roles and effective permissions
+      responses: { "200": { description: OK }, "401": { $ref: "#/components/responses/Error" } }
+  /modules:
+    get:
+      x-status: implemented
+      summary: License summary and module activation (informational; enforcement is server-side)
+      responses: { "200": { description: OK }, "403": { $ref: "#/components/responses/Error" } }
+  /cases:
+    get:
+      x-status: implemented
+      summary: List cases of the caller's tenant (newest first)
+      parameters: [{ $ref: "#/components/parameters/Limit" }, { $ref: "#/components/parameters/Offset" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Case" } }
+                  meta: { $ref: "#/components/schemas/PageMeta" }
+        "422": { $ref: "#/components/responses/Error" }
+    post:
+      x-status: implemented
+      summary: Create a case (permission case.create)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [title, severity]
+              properties:
+                title: { type: string, minLength: 1, maxLength: 300 }
+                description: { type: string, maxLength: 20000 }
+                severity: { $ref: "#/components/schemas/Severity" }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Case" } } } }
+        "403": { $ref: "#/components/responses/Error" }
+        "422": { $ref: "#/components/responses/Error" }
+  /cases/{id}:
+    parameters: [{ $ref: "#/components/parameters/CaseId" }]
+    get:
+      x-status: implemented
+      summary: Case details (404 for other tenants' cases)
+      responses: { "200": { description: OK }, "404": { $ref: "#/components/responses/Error" } }
+    patch:
+      x-status: implemented
+      summary: Update title / description / severity (closed cases are read-only)
+      responses: { "200": { description: OK }, "409": { $ref: "#/components/responses/Error" } }
+  /cases/{id}/transition:
+    parameters: [{ $ref: "#/components/parameters/CaseId" }]
+    post:
+      x-status: implemented
+      summary: Lifecycle transition validated by domain rules
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [status], properties: { status: { $ref: "#/components/schemas/CaseStatus" } } }
+      responses: { "200": { description: OK }, "409": { $ref: "#/components/responses/Error" } }
+  /cases/{id}/close:
+    parameters: [{ $ref: "#/components/parameters/CaseId" }]
+    post:
+      x-status: implemented
+      summary: Close a case (permission case.close)
+      responses: { "200": { description: OK }, "403": { $ref: "#/components/responses/Error" } }
+  /audit-logs:
+    get:
+      x-status: implemented
+      summary: Append-only audit trail of the tenant (permission audit.read)
+      parameters: [{ $ref: "#/components/parameters/Limit" }, { $ref: "#/components/parameters/Offset" }]
+      responses: { "200": { description: OK } }
+  /endpoints:
+    get: { x-status: planned, summary: Endpoint inventory (native agents + Velociraptor clients), responses: { "200": { description: OK } } }
+  /endpoints/enroll:
+    post: { x-status: planned, summary: Create a one-time enrollment token, responses: { "201": { description: Created } } }
+  /endpoints/{id}/tasks:
+    post: { x-status: planned, summary: Create a signed collection task (RBAC → policy → approval → sign → dispatch), responses: { "202": { description: Accepted } } }
+  /evidence:
+    post: { x-status: planned, summary: Register evidence with signed manifest, responses: { "201": { description: Created } } }
+  /evidence/{id}/verify:
+    post: { x-status: planned, summary: Re-hash stored bytes and verify the manifest signature, responses: { "200": { description: OK } } }
+  /detections:
+    get: { x-status: planned, summary: Detections (severity and confidence are separate), responses: { "200": { description: OK } } }
+  /timeline:
+    get: { x-status: planned, summary: Timeline search, responses: { "200": { description: OK } } }
+  /approvals/{id}/decide:
+    post: { x-status: planned, summary: Approve / reject (four-eyes; requester cannot approve), responses: { "200": { description: OK } } }

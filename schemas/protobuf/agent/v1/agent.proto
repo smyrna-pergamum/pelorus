@@ -1,0 +1,119 @@
+// PELORUS agent ↔ control-plane protocol (ADR-002). Transport: gRPC over
+// HTTP/2 with mutual TLS (rustls). Status: contract draft for Sprint 2.
+//
+// The signature in TaskEnvelope does NOT cover the protobuf encoding. It
+// covers the canonical length-prefixed byte string defined in
+// crates/task-protocol (domain tag "PELORUS-TASK-ENVELOPE-V1"), so encoder
+// differences can never change what was signed.
+syntax = "proto3";
+
+package pelorus.agent.v1;
+
+service AgentControl {
+  // Long-lived bidirectional stream opened by the agent (outbound only).
+  rpc Connect(stream AgentMessage) returns (stream ControlMessage);
+}
+
+service Enrollment {
+  // One-time enrollment with a short-lived enrollment token; returns the
+  // agent's client certificate and the trusted task-signing keys.
+  rpc Enroll(EnrollRequest) returns (EnrollResponse);
+}
+
+message EnrollRequest {
+  string enrollment_token = 1;
+  bytes csr_der = 2;                 // PKCS#10 CSR, key generated on the endpoint
+  HostInfo host = 3;
+}
+
+message EnrollResponse {
+  string endpoint_id = 1;
+  string tenant_id = 2;
+  bytes client_certificate_der = 3;
+  repeated bytes ca_chain_der = 4;
+  repeated TrustedKey task_signing_keys = 5;
+  repeated string allowed_task_types = 6;
+}
+
+message TrustedKey {
+  string key_id = 1;
+  bytes ed25519_public_key = 2;
+  int64 not_after = 3;
+}
+
+message HostInfo {
+  string hostname = 1;
+  string os = 2;                     // windows | linux | macos
+  string os_version = 3;
+  string arch = 4;
+  string agent_version = 5;
+}
+
+message AgentMessage {
+  oneof body {
+    Heartbeat heartbeat = 1;
+    TaskStatus task_status = 2;
+    EvidenceOffer evidence_offer = 3;
+  }
+}
+
+message ControlMessage {
+  oneof body {
+    TaskEnvelope task = 1;
+    UploadGrant upload_grant = 2;
+  }
+}
+
+message Heartbeat {
+  int64 sent_at = 1;
+  HostInfo host = 2;
+  uint32 queued_tasks = 3;
+  uint64 spool_bytes = 4;
+}
+
+message TaskEnvelope {
+  string task_id = 1;
+  string tenant_id = 2;
+  string case_id = 3;
+  string endpoint_id = 4;
+  string task_type = 5;
+  string policy_id = 6;
+  uint32 policy_version = 7;
+  string approval_id = 8;            // empty when not required
+  int64 issued_at = 9;
+  int64 expires_at = 10;
+  bytes nonce = 11;                  // 16 bytes
+  bytes payload = 12;
+  bytes payload_sha256 = 13;
+  string signing_key_id = 14;
+  bytes signature = 15;              // Ed25519 over the canonical encoding
+}
+
+message TaskStatus {
+  string task_id = 1;
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    ACCEPTED = 1;
+    REJECTED = 2;                    // signature / policy / replay failure
+    RUNNING = 3;
+    COMPLETED = 4;
+    FAILED = 5;
+  }
+  State state = 2;
+  string reason = 3;
+  int64 at = 4;
+}
+
+// The agent announces evidence; the server answers with an UploadGrant for
+// the resumable HTTPS upload (tus-compatible) of the bytes.
+message EvidenceOffer {
+  string task_id = 1;
+  bytes signed_manifest_json = 2;    // pelorus_evidence::SignedManifest
+}
+
+message UploadGrant {
+  string evidence_id = 1;
+  string upload_url = 2;
+  int64 expires_at = 3;
+  uint64 max_bytes = 4;
+}

@@ -1,0 +1,22 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: threat_intelligence
+name: Threat Intelligence
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - case_management
+    - audit
+licensing:
+  entitlement: module.threat_intelligence
+  editions: [enterprise]
+resources:
+  worker_type: enrichment
+  minimum_memory_gb: 2
+  gpu_required: false
+capabilities:
+  - intel.ioc
+  - intel.enrich
+integrations:
+  - misp
+  - opencti

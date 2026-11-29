@@ -1,0 +1,22 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: analysis
+name: Analysis Engine
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - evidence_management
+licensing:
+  entitlement: module.analysis
+  editions: [professional, enterprise]
+resources:
+  worker_type: parser
+  minimum_memory_gb: 4
+  gpu_required: false
+capabilities:
+  - analysis.parse
+  - analysis.normalize
+integrations:
+  - evtx
+  - notatin
+  - mft

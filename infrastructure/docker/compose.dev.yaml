@@ -1,0 +1,9 @@
+# Development-only override: static dev tokens (hashed) until OIDC lands (CT-011).
+# The API refuses PELORUS_DEV_TOKENS_FILE when PELORUS_ENV=production.
+services:
+  api:
+    environment:
+      PELORUS_ENV: development
+      PELORUS_DEV_TOKENS_FILE: /run/pelorus/dev-tokens.json
+    volumes:
+      - ../dev/dev-tokens.json:/run/pelorus/dev-tokens.json:ro

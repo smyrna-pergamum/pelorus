@@ -1,0 +1,20 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: disk_forensics
+name: Disk & Filesystem Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.disk_forensics
+  editions: [enterprise]
+resources:
+  worker_type: disk
+  minimum_memory_gb: 8
+  gpu_required: false
+capabilities:
+  - disk.ingest
+  - disk.carve
+integrations:
+  - sleuthkit

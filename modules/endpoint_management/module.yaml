@@ -1,0 +1,22 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: endpoint_management
+name: Endpoint Management
+version: 0.1.0
+group: core
+dependencies:
+  required:
+    - tenant_management
+    - audit
+licensing:
+  entitlement: null
+  editions: [core, professional, enterprise]
+resources:
+  worker_type: null
+  minimum_memory_gb: 0
+  gpu_required: false
+capabilities:
+  - endpoint.enroll
+  - endpoint.read
+integrations:
+  - velociraptor
+  - osquery

@@ -1,0 +1,17 @@
+[package]
+name = "pelorus-module-runtime"
+description = "PELORUS module manifests, registry, dependency validation and entitlement-driven activation"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

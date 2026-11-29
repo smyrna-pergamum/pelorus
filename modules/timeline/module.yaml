@@ -1,0 +1,21 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: timeline
+name: Timeline Engine
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.timeline
+  editions: [professional, enterprise]
+resources:
+  worker_type: timeline
+  minimum_memory_gb: 4
+  gpu_required: false
+capabilities:
+  - timeline.build
+  - timeline.query
+integrations:
+  - plaso
+  - timesketch

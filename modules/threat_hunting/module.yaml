@@ -1,0 +1,22 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: threat_hunting
+name: Threat Hunting
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - timeline
+    - detection
+licensing:
+  entitlement: module.threat_hunting
+  editions: [professional, enterprise]
+resources:
+  worker_type: null
+  minimum_memory_gb: 0
+  gpu_required: false
+capabilities:
+  - hunt.create
+  - hunt.query
+integrations:
+  - velociraptor
+  - osquery

@@ -1,0 +1,33 @@
+name: Bug / Hata
+description: Something does not work as specified / Beklendiği gibi çalışmayan durum
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real evidence, credentials or customer data.** Security vulnerabilities: see SECURITY.md.
+        **Gerçek delil, kimlik bilgisi veya müşteri verisi eklemeyin.** Güvenlik açıkları için SECURITY.md'ye bakın.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Ne oldu
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / Yeniden üretme adımları
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected / Beklenen
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+  - type: input
+    id: request_id
+    attributes:
+      label: x-request-id (if an API error)

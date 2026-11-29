@@ -1,0 +1,20 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: linux_forensics
+name: Linux Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.linux_forensics
+  editions: [professional, enterprise]
+resources:
+  worker_type: parser
+  minimum_memory_gb: 2
+  gpu_required: false
+capabilities:
+  - linux.journald
+  - linux.auth
+  - linux.persistence
+integrations: []

@@ -1,0 +1,24 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: collection
+name: Collection Engine
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - endpoint_management
+    - policy_management
+    - case_management
+licensing:
+  entitlement: module.collection
+  editions: [core, professional, enterprise]
+resources:
+  worker_type: collection
+  minimum_memory_gb: 2
+  gpu_required: false
+capabilities:
+  - collection.basic
+  - collection.extended
+  - collection.deep
+integrations:
+  - velociraptor
+  - osquery

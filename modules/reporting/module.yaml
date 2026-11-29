@@ -1,0 +1,19 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: reporting
+name: Reporting Engine
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - case_management
+    - evidence_management
+licensing:
+  entitlement: module.reporting
+  editions: [core, professional, enterprise]
+resources:
+  worker_type: reporting
+  minimum_memory_gb: 1
+  gpu_required: false
+capabilities:
+  - report.generate
+integrations: []

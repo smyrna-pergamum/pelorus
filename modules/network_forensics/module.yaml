@@ -1,0 +1,21 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: network_forensics
+name: Network Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.network_forensics
+  editions: [enterprise]
+resources:
+  worker_type: network
+  minimum_memory_gb: 8
+  gpu_required: false
+capabilities:
+  - network.pcap
+  - network.ids
+integrations:
+  - zeek
+  - suricata

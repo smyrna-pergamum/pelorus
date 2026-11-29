@@ -1,0 +1,25 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: windows_forensics
+name: Windows Forensics
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.windows_forensics
+  editions: [professional, enterprise]
+resources:
+  worker_type: parser
+  minimum_memory_gb: 4
+  gpu_required: false
+capabilities:
+  - windows.evtx
+  - windows.registry
+  - windows.ntfs
+integrations:
+  - evtx
+  - notatin
+  - mft
+  - hayabusa
+  - chainsaw

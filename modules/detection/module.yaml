@@ -1,0 +1,24 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: detection
+name: Detection Engine
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - analysis
+licensing:
+  entitlement: module.detection
+  editions: [professional, enterprise]
+resources:
+  worker_type: detection
+  minimum_memory_gb: 4
+  gpu_required: false
+capabilities:
+  - detection.sigma
+  - detection.yara
+  - detection.ioc
+integrations:
+  - sigma
+  - yara_x
+  - hayabusa
+  - chainsaw

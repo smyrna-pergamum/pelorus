@@ -1,0 +1,30 @@
+name: Task / Görev
+description: Backlog item from the roadmap (CT-xxx) / Yol haritası görevi
+labels: ["type:task"]
+body:
+  - type: input
+    id: ct
+    attributes:
+      label: Backlog ID
+      placeholder: CT-043
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module / Modül
+      options: [platform-core, case_management, endpoint_management, collection, evidence_management, analysis, detection, timeline, agent, velociraptor, web, infrastructure, docs]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal / Amaç
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria / Kabul kriterleri
+      value: |
+        - [ ]
+    validations:
+      required: true

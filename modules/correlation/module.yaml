@@ -1,0 +1,20 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: correlation
+name: Correlation Engine
+version: 0.1.0
+group: intelligence
+dependencies:
+  required:
+    - timeline
+    - detection
+licensing:
+  entitlement: module.correlation
+  editions: [enterprise]
+resources:
+  worker_type: correlation
+  minimum_memory_gb: 8
+  gpu_required: false
+capabilities:
+  - correlation.process_tree
+  - correlation.attack_chain
+integrations: []

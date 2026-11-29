@@ -1,0 +1,21 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: evidence_management
+name: Evidence Management
+version: 0.1.0
+group: dfir
+dependencies:
+  required:
+    - case_management
+    - audit
+licensing:
+  entitlement: module.evidence_management
+  editions: [core, professional, enterprise]
+resources:
+  worker_type: null
+  minimum_memory_gb: 0
+  gpu_required: false
+capabilities:
+  - evidence.register
+  - evidence.verify
+  - evidence.custody
+integrations: []

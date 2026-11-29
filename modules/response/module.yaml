@@ -1,0 +1,23 @@
+# PELORUS module manifest — see docs/en/architecture/DESIGN.md §9
+id: response
+name: Response & Approval
+version: 0.1.0
+group: enterprise
+dependencies:
+  required:
+    - case_management
+    - endpoint_management
+    - policy_management
+    - audit
+licensing:
+  entitlement: module.response
+  editions: [enterprise]
+resources:
+  worker_type: null
+  minimum_memory_gb: 0
+  gpu_required: false
+capabilities:
+  - response.request
+  - response.approve
+integrations:
+  - velociraptor
