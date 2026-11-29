@@ -30,7 +30,7 @@ pelorus-evidence = { path = "crates/evidence-core" }
 axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "fs", "io-util", "time"] }
 tower = { version = "0.5", features = ["util"] }
-tower-http = { version = "0.6", features = ["trace", "cors", "request-id", "limit", "timeout"] }
+tower-http = { version = "0.7", features = ["trace", "cors", "request-id", "limit", "timeout"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 serde_yaml_ng = "0.10"
