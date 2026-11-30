@@ -5,7 +5,7 @@
 <p align="center">
   <b>Enterprise Digital Forensics &amp; Incident Response platform</b><br>
   Collect, preserve, analyse and investigate evidence across Windows, Linux and macOS —<br>
-  one web platform, independently licensable modules.
+  one web platform, open core (AGPL-3.0) with optional enterprise add-ons.
 </p>
 
 <p align="center">
@@ -59,6 +59,7 @@ Design notes: [docs/en/design/UI-MODES.md](docs/en/design/UI-MODES.md)
 | **Velociraptor backend** — out-of-process, injection-safe VQL, streaming output cap | ✅ tested |
 | **Web application** — 8 interface modes, EN / TR, dark & light, responsive, in-browser demo | ✅ |
 | Endpoint enrollment / mTLS, evidence upload, Sigma / YARA-X, OIDC | ⬜ [roadmap](docs/en/process/ROADMAP.md) |
+| AI investigation agent — local open models (llama.cpp / Ollama), tool access via MCP, evidence-cited answers, human approval for every action | ⬜ [roadmap](docs/en/process/ROADMAP.md) |
 
 Workspaces other than *Cases* and *Modules* show clearly marked **DEMO** data until their backend modules land.
 
@@ -113,8 +114,12 @@ docs/en · docs/tr      architecture, ADRs, roadmap, process, design (bilingual)
 
 ## Licence
 
-Source-available, all rights reserved — see [LICENSE](LICENSE). Viewing the code and using the online demo
-is welcome; any other use needs written permission. Third-party components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-Copyleft tools (e.g. Velociraptor, AGPL-3.0) are used only as separate, unmodified programs
-([ADR-005](docs/en/adr/ADR-005-open-source-licensing.md)). *PELORUS* is a working title pending trademark clearance.
+PELORUS core is free software under the **GNU Affero General Public License v3.0** — see [LICENSE](LICENSE).
+You may use, study, modify and share it; if you run a modified version as a network service, you must offer its source to its users.
+
+**Open core:** the platform core (agent, evidence integrity, signed task protocol, case management, AI investigation agent) stays AGPL-3.0.
+Commercial enterprise add-ons, hosting, support and training may be offered separately by the copyright holder.
+Contributions require agreement to [CONTRIBUTING.md](CONTRIBUTING.md) so that dual licensing remains possible.
+
+Third-party components: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). *PELORUS* is a working title pending trademark clearance.
 Demo data is synthetic; any resemblance to real hosts, people or organisations is coincidental.
