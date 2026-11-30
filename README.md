@@ -63,6 +63,18 @@ Design notes: [docs/en/design/UI-MODES.md](docs/en/design/UI-MODES.md)
 
 Workspaces other than *Cases* and *Modules* show clearly marked **DEMO** data until their backend modules land.
 
+## Integrated modules
+
+PELORUS connects three existing free tools from the same author as modules. Each keeps running as its own program; PELORUS talks to it through a module adapter and stores every finding with hash and provenance in the case's chain of custody.
+
+| Module | What it adds | Repository | Licence | Status |
+|---|---|---|---|---|
+| **LANORA** | network inventory: devices, open ports, risks explained in plain language | [smyrna-pergamum/Lanora](https://github.com/smyrna-pergamum/Lanora) | GPL | ⬜ adapter on roadmap |
+| **OSINT-Book** | source-first public research on domains, IPs, organisations, packages and hashes, every finding with source link | [smyrna-pergamum/osint-book](https://github.com/smyrna-pergamum/osint-book) | GPL | ⬜ adapter on roadmap |
+| **DarkWatch AI** | dark-web, breach and ransomware-leak monitoring with a local AI analyst and STIX/MISP export | [smyrna-pergamum/darkwatch-ai](https://github.com/smyrna-pergamum/darkwatch-ai) | MIT | ⬜ adapter on roadmap |
+
+The AI investigation agent reaches case data and modules only through read-only MCP tools, cites the evidence for every statement and proposes actions that a human must approve.
+
 ## Quick start
 
 ```bash
